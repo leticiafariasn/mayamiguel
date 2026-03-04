@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cha Revelacao Maya/Miguel</title>
+  <meta name="description" content="Confirme sua presenca no Cha Revelacao Maya/Miguel - Uma aventura pela Terra-Media!" />
+  <meta name="theme-color" content="#0d0b08" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- ======== HERO ======== -->
+  <header class="hero" id="heroSection">
+    <svg class="ring-svg" width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="36" cy="36" r="28" stroke="#c8a84e" stroke-width="2.5" opacity="0.35" />
+      <circle cx="36" cy="36" r="22" stroke="#c8a84e" stroke-width="1.5" opacity="0.6" />
+      <circle cx="36" cy="36" r="16" stroke="#c8a84e" stroke-width="3" />
+      <path d="M36 20 L37.5 18 L36 16.5 L34.5 18Z" fill="#c8a84e" opacity="0.7" />
+      <path d="M36 52 L37.5 54 L36 55.5 L34.5 54Z" fill="#c8a84e" opacity="0.7" />
+    </svg>
+
+    <p class="tagline">Um novo ser esta a caminho da Terra-Media</p>
+
+    <h1>Cha Revelacao</h1>
+
+    <div class="names">
+      <span>Maya</span>
+      <span class="or">ou</span>
+      <span>Miguel</span>
+    </div>
+
+    <blockquote>
+      <p>"Mesmo a menor das pessoas pode mudar o curso do futuro."</p>
+      <cite>- Galadriel</cite>
+    </blockquote>
+  </header>
+
+  <!-- ======== FORM ======== -->
+  <main>
+    <section class="rsvp" id="rsvpSection">
+      <div class="ornament" aria-hidden="true">&#10041;</div>
+
+      <h2>Confirme sua Presenca</h2>
+
+      <form id="rsvpForm" novalidate>
+
+        <!-- Nome & Sobrenome -->
+        <div class="field-row">
+          <div class="field">
+            <label for="firstName">Nome *</label>
+            <input type="text" id="firstName" placeholder="Seu nome" required autocomplete="given-name" />
+          </div>
+          <div class="field">
+            <label for="lastName">Sobrenome *</label>
+            <input type="text" id="lastName" placeholder="Seu sobrenome" required autocomplete="family-name" />
+          </div>
+        </div>
+
+        <!-- Membros da Familia -->
+        <fieldset>
+          <legend>Membros da Familia (opcional)</legend>
+          <div id="familyMembers"></div>
+          <button type="button" id="addMember" class="btn-add">+ Adicionar membro</button>
+        </fieldset>
+
+        <!-- Opcao de Presente -->
+        <fieldset>
+          <legend>O que deseja levar? *</legend>
+          <div class="gift-grid">
+            <label class="gift-option">
+              <input type="radio" name="giftType" value="fraldas" />
+              <div class="gift-body">
+                <span class="gift-name">Fraldas</span>
+                <span class="gift-desc">RN, P ou M</span>
+              </div>
+            </label>
+            <label class="gift-option">
+              <input type="radio" name="giftType" value="higiene" />
+              <div class="gift-body">
+                <span class="gift-name">Higiene</span>
+                <span class="gift-desc">Itens de higiene</span>
+              </div>
+            </label>
+            <label class="gift-option">
+              <input type="radio" name="giftType" value="pix" />
+              <div class="gift-body">
+                <span class="gift-name">Pix</span>
+                <span class="gift-desc">Contribuicao</span>
+              </div>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Tamanho Fralda (condicional) -->
+        <fieldset id="sizeField" class="sizes" hidden>
+          <legend>Tamanho da Fralda *</legend>
+          <div class="size-grid">
+            <label class="size-option">
+              <input type="radio" name="diaperSize" value="RN" />
+              <span>RN</span>
+            </label>
+            <label class="size-option">
+              <input type="radio" name="diaperSize" value="P" />
+              <span>P</span>
+            </label>
+            <label class="size-option">
+              <input type="radio" name="diaperSize" value="M" />
+              <span>M</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Descricao -->
+        <div class="field" id="descField" hidden>
+          <label for="giftDesc" id="giftDescLabel">Descricao</label>
+          <textarea id="giftDesc" rows="3" placeholder="Descreva aqui..."></textarea>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-primary" id="submitBtn">
+          <span id="submitText">Confirmar Presenca</span>
+          <span id="submitLoading" hidden>Enviando...</span>
+        </button>
+
+      </form>
+    </section>
+
+    <!-- ======== SUCCESS ======== -->
+    <section class="success" id="successSection" hidden>
+      <svg class="success-ring" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="40" cy="40" r="30" stroke="#c8a84e" stroke-width="2" opacity="0.4" />
+        <circle cx="40" cy="40" r="24" stroke="#c8a84e" stroke-width="2.5" />
+        <path d="M30 40 L37 47 L52 32" stroke="#c8a84e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+
+      <h2>Presenca Confirmada!</h2>
+      <p>Sua jornada ate a Terra-Media esta garantida.</p>
+      <p class="success-small">Em breve voce recebera mais detalhes. <br /> Nos vemos na festa, <strong>companheiro(a)!</strong></p>
+    </section>
+  </main>
+
+  <!-- ======== FOOTER ======== -->
+  <footer>
+    <p>Cha Revelacao Maya/Miguel</p>
+  </footer>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>
